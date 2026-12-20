@@ -1,0 +1,7 @@
+~ start
+Central: No threat signatures remaining on the surface.
+Central: Planet integrity stabilized. 
+Central: Stay sharp, Striker.
+Central: Locking in the last set of coordinates now. Let's move.
+do SceneTransition.change_scene("res://levels/world3/world.tscn")
+=> END

@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bp288k0is307s"]
+
+[ext_resource type="Texture2D" uid="uid://ejrjjv0rrcm4" path="res://interface/game_hud/bar_round_gloss_large.png" id="1_jgfni"]
+[ext_resource type="Texture2D" uid="uid://ba1cpgk1ebtbp" path="res://interface/game_hud/bar_round_gloss_large-gray.png" id="1_qptsh"]
+
+[node name="PlanetIntegrityBar" type="TextureProgressBar" unique_id=2007523342]
+offset_right = 468.0
+offset_bottom = 48.0
+fill_mode = 6
+nine_patch_stretch = true
+texture_under = ExtResource("1_qptsh")
+texture_progress = ExtResource("1_jgfni")

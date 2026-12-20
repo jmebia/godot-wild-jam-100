@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://dds2hpyvlcvgf"]
+
+[ext_resource type="Script" uid="uid://byrioftfncdyh" path="res://levels/world2/world.gd" id="1_mrn72"]
+[ext_resource type="PackedScene" uid="uid://d16bbih6yaf5x" path="res://interface/game_hud/game_hud.tscn" id="2_fhwl3"]
+[ext_resource type="PackedScene" uid="uid://dunebsmaobugd" path="res://interface/pause_menu/pause_menu.tscn" id="2_tx2n8"]
+[ext_resource type="PackedScene" uid="uid://b4rknisy11itn" path="res://interface/input_prompt/input_prompt.tscn" id="3_tx2n8"]
+[ext_resource type="Texture2D" uid="uid://b5urrmr4e6p12" path="res://levels/world2/Nebula Blue.png" id="4_qdvwg"]
+[ext_resource type="PackedScene" uid="uid://mm1wk1pggub1" path="res://actors/player/player.tscn" id="5_exh3r"]
+[ext_resource type="Texture2D" uid="uid://c2brp1g4otuq7" path="res://levels/world2/Untitled_Artwork 4.png" id="6_mrn72"]
+[ext_resource type="Script" uid="uid://bumrht68audhe" path="res://levels/world2/planet_sprite.gd" id="7_bu3n1"]
+[ext_resource type="PackedScene" uid="uid://csjvdq75osf3s" path="res://actors/monster/monster.tscn" id="8_jxndc"]
+[ext_resource type="AudioStream" uid="uid://ddjfcwd6bdbe4" path="res://sfx/kaiju_crunchy_rise.ogg" id="9_2oqkh"]
+[ext_resource type="FontFile" uid="uid://ddnkaw8tegnyd" path="res://fonts/LuckiestGuy-Regular.ttf" id="10_gappc"]
+[ext_resource type="PackedScene" uid="uid://b7m7x1vo4bnyl" path="res://interface/crt_overlay/crt_overlay.tscn" id="11_o2hc2"]
+[ext_resource type="AudioStream" uid="uid://djjxmvpwnutaf" path="res://music/battle.wav" id="12_fhwl3"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2jf8y"]
+radius = 1027.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_6qp4l"]
+font = ExtResource("10_gappc")
+
+[node name="World" type="Node2D" unique_id=207043724]
+script = ExtResource("1_mrn72")
+min_monster_damage_per_tick = 1.0
+max_monster_damage_per_tick = 2.0
+
+[node name="PauseMenu" parent="." unique_id=685021755 instance=ExtResource("2_tx2n8")]
+
+[node name="GameHud" parent="." unique_id=389448224 instance=ExtResource("2_fhwl3")]
+
+[node name="InputPrompt" parent="." unique_id=1982139713 instance=ExtResource("3_tx2n8")]
+
+[node name="NebulaBlue" type="Sprite2D" parent="." unique_id=657297841]
+modulate = Color(1, 1, 1, 0.4117647)
+position = Vector2(1907, -129)
+texture = ExtResource("4_qdvwg")
+
+[node name="Player" parent="." unique_id=410649575 node_paths=PackedStringArray("game_hud") instance=ExtResource("5_exh3r")]
+position = Vector2(597, 76)
+game_hud = NodePath("../GameHud")
+
+[node name="PlanetSprite" type="Sprite2D" parent="." unique_id=2083963204]
+position = Vector2(589, 688)
+scale = Vector2(0.38146973, 0.37388587)
+texture = ExtResource("6_mrn72")
+script = ExtResource("7_bu3n1")
+entity_scene = ExtResource("8_jxndc")
+entities_on_world = 10
+
+[node name="SpawnMonsterSFX" type="AudioStreamPlayer2D" parent="PlanetSprite" unique_id=1439194279]
+position = Vector2(-1544.0283, -1636.8632)
+scale = Vector2(2.6214402, 2.674613)
+stream = ExtResource("9_2oqkh")
+bus = &"SFX"
+
+[node name="StaticBody2D" type="StaticBody2D" parent="PlanetSprite" unique_id=806620916]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlanetSprite/StaticBody2D" unique_id=1740540097]
+shape = SubResource("CircleShape2D_2jf8y")
+
+[node name="Timer" type="Timer" parent="." unique_id=301184063]
+wait_time = 4.0
+autostart = true
+
+[node name="MonsterCountLabel" type="Label" parent="." unique_id=1320633692]
+offset_left = 951.0
+offset_top = 19.0
+offset_right = 1135.0
+offset_bottom = 62.0
+text = "0
+"
+label_settings = SubResource("LabelSettings_6qp4l")
+horizontal_alignment = 2
+
+[node name="IntegrityCheckTimer" type="Timer" parent="." unique_id=414549713]
+wait_time = 2.5
+
+[node name="CrtOverlay" parent="." unique_id=1423732959 instance=ExtResource("11_o2hc2")]
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=218801295]
+stream = ExtResource("12_fhwl3")
+volume_db = -15.0
+bus = &"Music"
+
+[connection signal="timeout" from="Timer" to="PlanetSprite" method="_on_timer_timeout"]
+[connection signal="timeout" from="IntegrityCheckTimer" to="." method="_on_integrity_check_timer_timeout"]

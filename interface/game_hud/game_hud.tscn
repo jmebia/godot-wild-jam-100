@@ -1,0 +1,126 @@
+[gd_scene format=3 uid="uid://d16bbih6yaf5x"]
+
+[ext_resource type="PackedScene" uid="uid://bp288k0is307s" path="res://interface/game_hud/planet_integrity_bar.tscn" id="1_3jl5i"]
+[ext_resource type="Script" uid="uid://d0gwq05rep7" path="res://interface/game_hud/game_hud.gd" id="1_53mnd"]
+[ext_resource type="FontFile" uid="uid://ddnkaw8tegnyd" path="res://fonts/LuckiestGuy-Regular.ttf" id="3_23012"]
+[ext_resource type="Texture2D" uid="uid://bk8thkw11gn1m" path="res://interface/game_hud/button_square_header_notch_rectangle.png" id="4_d8qg3"]
+[ext_resource type="Texture2D" uid="uid://bqpap5acwcf8j" path="res://interface/game_hud/panel_glass.png" id="5_k5pck"]
+[ext_resource type="Texture2D" uid="uid://ba1cpgk1ebtbp" path="res://interface/game_hud/bar_round_gloss_large-gray.png" id="6_nol71"]
+[ext_resource type="Texture2D" uid="uid://bxeu8o6dqbw0c" path="res://interface/game_hud/yellow_bar_round_gloss_large.png" id="7_6bth6"]
+[ext_resource type="Texture2D" uid="uid://bcqp7ire5a2bk" path="res://interface/game_hud/crosshair_color_a.png" id="8_15vlx"]
+[ext_resource type="Texture2D" uid="uid://jjxylcislyjc" path="res://interface/game_hud/redcrosshair.png" id="9_iqwgs"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_53mnd"]
+font = ExtResource("3_23012")
+
+[sub_resource type="LabelSettings" id="LabelSettings_i8qeu"]
+font_size = 12
+font_color = Color(0.36616674, 0.70865875, 0.22654188, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2jf8y"]
+font_size = 42
+font_color = Color(0.34328783, 0.80577224, 3.85046e-06, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_1qlak"]
+font_color = Color(0.34509805, 0.8039216, 0, 1)
+
+[node name="GameHud" type="CanvasLayer" unique_id=389448224]
+script = ExtResource("1_53mnd")
+
+[node name="PlanetIntegrityBar" parent="." unique_id=2007523342 instance=ExtResource("1_3jl5i")]
+offset_left = 320.0
+offset_top = 566.0
+offset_right = 832.0
+offset_bottom = 589.0
+value = 50.0
+tint_under = Color(0.57700837, 0.5770084, 0.57700837, 1)
+
+[node name="BarLabel" type="Label" parent="PlanetIntegrityBar" unique_id=1205498181]
+layout_mode = 0
+offset_left = 137.0
+offset_top = 5.0
+offset_right = 377.0
+offset_bottom = 34.0
+text = "100.0%"
+label_settings = SubResource("LabelSettings_53mnd")
+horizontal_alignment = 1
+
+[node name="TitleLabel" type="Label" parent="PlanetIntegrityBar" unique_id=559806741]
+layout_mode = 0
+offset_left = 136.0
+offset_top = 34.0
+offset_right = 376.0
+offset_bottom = 63.0
+text = "Planet Integrity"
+label_settings = SubResource("LabelSettings_53mnd")
+horizontal_alignment = 1
+
+[node name="ButtonSquareHeaderNotchRectangle" type="Sprite2D" parent="." unique_id=6321758]
+position = Vector2(1016, 56)
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("4_d8qg3")
+flip_h = true
+
+[node name="PanelGlass" type="Sprite2D" parent="ButtonSquareHeaderNotchRectangle" unique_id=1580517481]
+modulate = Color(0.35343763, 0.35343757, 0.3534376, 1)
+position = Vector2(-89.59993, -6.400024)
+scale = Vector2(1.199999, 0.70000035)
+texture = ExtResource("5_k5pck")
+
+[node name="Label" type="Label" parent="ButtonSquareHeaderNotchRectangle" unique_id=1396137044]
+offset_left = -153.6
+offset_top = -38.4
+offset_right = -46.600006
+offset_bottom = -15.400002
+text = "Threat Signatures:"
+label_settings = SubResource("LabelSettings_i8qeu")
+
+[node name="Label2" type="Label" parent="ButtonSquareHeaderNotchRectangle" unique_id=615952810]
+offset_left = -76.79997
+offset_top = 12.800001
+offset_right = -20.799973
+offset_bottom = 35.800003
+text = "On-World"
+label_settings = SubResource("LabelSettings_i8qeu")
+
+[node name="KaijuCount" type="Label" parent="ButtonSquareHeaderNotchRectangle" unique_id=836593197]
+offset_left = -140.79994
+offset_top = -25.6
+offset_right = -51.199966
+offset_bottom = 67.4
+text = "0
+"
+label_settings = SubResource("LabelSettings_2jf8y")
+
+[node name="KaijuCount2" type="Label" parent="ButtonSquareHeaderNotchRectangle" unique_id=835996508]
+offset_left = -40.000095
+offset_top = -9.6
+offset_right = 46.39993
+offset_bottom = 83.4
+text = "0
+"
+label_settings = SubResource("LabelSettings_1qlak")
+
+[node name="Panel" type="Panel" parent="." unique_id=1721999525]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="BarRoundGlossLargeGray" type="Sprite2D" parent="." unique_id=236541953]
+position = Vector2(1078, 37)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("6_nol71")
+
+[node name="YellowBarRoundGlossLarge" type="Sprite2D" parent="." unique_id=81709738]
+position = Vector2(1078, 37)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("7_6bth6")
+
+[node name="Greycrosshair" type="Sprite2D" parent="." unique_id=1001239279]
+position = Vector2(1035, 74)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_15vlx")
+
+[node name="Redcrosshair" type="Sprite2D" parent="." unique_id=1307801531]
+position = Vector2(1035, 74)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("9_iqwgs")

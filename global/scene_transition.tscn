@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dgxffy86l4h8w"]
+
+[ext_resource type="Script" uid="uid://ungl07oeftfv" path="res://global/scene_transition.gd" id="1_ywopy"]
+[ext_resource type="AudioStream" uid="uid://brpffotvmt8on" path="res://sfx/ship_thrusters.ogg" id="2_e4ug4"]
+
+[node name="SceneTransition" type="CanvasLayer" unique_id=1899804691]
+script = ExtResource("1_ywopy")
+
+[node name="Fade" type="ColorRect" parent="." unique_id=1546417770]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.012645884, 0.012645883, 0.012645883, 1)
+
+[node name="ThrusterSFX" type="AudioStreamPlayer2D" parent="." unique_id=186972456]
+stream = ExtResource("2_e4ug4")

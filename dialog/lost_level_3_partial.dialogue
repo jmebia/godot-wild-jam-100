@@ -1,0 +1,8 @@
+~ start
+Central: Structural failure confirmed. We've lost the final world.
+Central: We couldn't hold this sector, Striker—we have to fall back.
+Central: What's left of the system still needs us. 
+Central: Plotting a defensive jump now.
+do SceneTransition.change_scene("res://interface/credits/credits.tscn")
+
+=> END

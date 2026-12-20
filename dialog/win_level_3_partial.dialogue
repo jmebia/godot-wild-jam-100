@@ -1,0 +1,8 @@
+~ start
+Central: Hostile signatures neutralized. The final sector holds.
+Central: Heavy losses across the system...
+Central: But humanity survives, for now.
+Central: Powering down the orbital array. Let's bring you home.
+
+do SceneTransition.change_scene("res://interface/credits/credits.tscn")
+=> END

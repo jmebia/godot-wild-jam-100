@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://cvaepxklsca5b"]
+
+[ext_resource type="Script" uid="uid://c225ivqjst1us" path="res://actors/start/start.gd" id="1_wv8an"]
+[ext_resource type="Shader" uid="uid://bp3nik5uyrmsy" path="res://shaders/flash.gdshader" id="2_bfgxw"]
+[ext_resource type="Texture2D" uid="uid://dh0hencd6mr5" path="res://actors/start/startsprite.png" id="3_lm83j"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2jf8y"]
+size = Vector2(96, 120)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r3vf1"]
+resource_local_to_scene = true
+shader = ExtResource("2_bfgxw")
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/flash_modifier = 0.0
+
+[node name="Start" type="Area2D" unique_id=1017698094]
+script = ExtResource("1_wv8an")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1762976255]
+position = Vector2(0, -28)
+shape = SubResource("RectangleShape2D_2jf8y")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=11759232]
+material = SubResource("ShaderMaterial_r3vf1")
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("3_lm83j")
+
+[node name="HitTimer" type="Timer" parent="." unique_id=417005433]
+wait_time = 0.3
+one_shot = true

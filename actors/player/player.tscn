@@ -1,0 +1,147 @@
+[gd_scene format=3 uid="uid://mm1wk1pggub1"]
+
+[ext_resource type="Script" uid="uid://cuge8fok8nnbg" path="res://actors/player/player.gd" id="1_qrxv1"]
+[ext_resource type="AudioStream" uid="uid://p625m3r06lb1" path="res://sfx/laser_hitting.ogg" id="2_bop6h"]
+[ext_resource type="Script" uid="uid://b65hul4cd1wbg" path="res://actors/player/player_sprite.gd" id="2_ilk7j"]
+[ext_resource type="Script" uid="uid://c2jchv1irk45p" path="res://actors/player/laser_ray_cast_2d.gd" id="3_ax26v"]
+[ext_resource type="AudioStream" uid="uid://cotrxokti0gf4" path="res://sfx/laser_on_end.ogg" id="4_a744p"]
+[ext_resource type="Texture2D" uid="uid://bin3jbgqlbpoh" path="res://actors/player/glowing_circle.png" id="4_lsqbn"]
+[ext_resource type="AudioStream" uid="uid://brpffotvmt8on" path="res://sfx/ship_thrusters.ogg" id="5_6p1w3"]
+[ext_resource type="AudioStream" uid="uid://jraa1mhcubgf" path="res://sfx/laser_on_start.ogg" id="6_15y17"]
+[ext_resource type="Texture2D" uid="uid://bp1p733dwl53l" path="res://actors/player/Orbital_Cannon.png" id="6_a744p"]
+[ext_resource type="Texture2D" uid="uid://lgvpaebxcvpe" path="res://actors/player/flame4-1.png" id="9_0wchr"]
+[ext_resource type="Texture2D" uid="uid://bm43475do7okx" path="res://actors/player/flame4-2.png" id="10_qrxv1"]
+[ext_resource type="Texture2D" uid="uid://4qxqqwdua6yk" path="res://actors/player/flame4-3.png" id="11_dqf5y"]
+[ext_resource type="Texture2D" uid="uid://36ir56eyvp62" path="res://actors/player/flame6-1.png" id="12_otn2r"]
+[ext_resource type="Texture2D" uid="uid://c20ru8b53ca77" path="res://actors/player/flame6-2.png" id="13_ctwkf"]
+[ext_resource type="Texture2D" uid="uid://ckm8lr8ogbrf3" path="res://actors/player/flame6-3.png" id="14_icg72"]
+[ext_resource type="Texture2D" uid="uid://c8cg1fj2ma6bq" path="res://actors/player/flame7-1.png" id="15_lj3dd"]
+[ext_resource type="Texture2D" uid="uid://d2704gywjjl4v" path="res://actors/player/flame7-2.png" id="16_nsxbo"]
+[ext_resource type="Texture2D" uid="uid://do1v0fo45msth" path="res://actors/player/flame7-3.png" id="17_yeioo"]
+
+[sub_resource type="Curve" id="Curve_lsqbn"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.16778524, 0.31598514), -1.4401486, -1.4401486, 0, 0, Vector2(0.7818792, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_bop6h"]
+curve = SubResource("Curve_lsqbn")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ax26v"]
+particle_flag_disable_z = true
+direction = Vector3(0, -1, 0)
+spread = 50.0
+initial_velocity_min = 300.0
+initial_velocity_max = 300.0
+gravity = Vector3(0, 98, 0)
+scale_min = 0.29999998
+scale_max = 0.29999998
+scale_curve = SubResource("CurveTexture_bop6h")
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2jf8y"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_0wchr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_qrxv1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_dqf5y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_otn2r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_ctwkf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_icg72")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_lj3dd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_nsxbo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_yeioo")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2jf8y"]
+size = Vector2(32, 56)
+
+[node name="Player" type="CharacterBody2D" unique_id=410649575]
+script = ExtResource("1_qrxv1")
+
+[node name="LaserRayCast2D" type="RayCast2D" parent="." unique_id=570535251]
+position = Vector2(0, 48)
+target_position = Vector2(0, 208)
+collide_with_areas = true
+script = ExtResource("3_ax26v")
+color = Color(1.3532523, 0.20572919, 0.1243277, 1)
+
+[node name="Line2D" type="Line2D" parent="LaserRayCast2D" unique_id=1435057114]
+position = Vector2(0, 1.2647061)
+scale = Vector2(1, 1.2529411)
+points = PackedVector2Array(0, 0, 0, 160)
+width = 5.0
+
+[node name="CollisionParticles2D" type="GPUParticles2D" parent="LaserRayCast2D" unique_id=193228325]
+texture = ExtResource("4_lsqbn")
+process_material = SubResource("ParticleProcessMaterial_ax26v")
+
+[node name="LaserStartSFX" type="AudioStreamPlayer2D" parent="LaserRayCast2D" unique_id=957552890]
+position = Vector2(0, -48)
+scale = Vector2(0.08, 0.08)
+stream = ExtResource("6_15y17")
+bus = &"SFX"
+
+[node name="LaserEndSFX" type="AudioStreamPlayer2D" parent="LaserRayCast2D" unique_id=1163342943]
+stream = ExtResource("4_a744p")
+volume_db = -3.402
+pitch_scale = 0.68
+bus = &"SFX"
+
+[node name="LaserHittingSFX" type="AudioStreamPlayer2D" parent="LaserRayCast2D" unique_id=1037769184]
+position = Vector2(0, -48)
+scale = Vector2(0.08, 0.08)
+stream = ExtResource("2_bop6h")
+volume_db = -6.318
+bus = &"SFX"
+
+[node name="PlayerSprite" type="Sprite2D" parent="." unique_id=1573399882]
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("6_a744p")
+script = ExtResource("2_ilk7j")
+
+[node name="ThrusterSFX" type="AudioStreamPlayer2D" parent="PlayerSprite" unique_id=965220742]
+scale = Vector2(12.5, 12.5)
+stream = ExtResource("5_6p1w3")
+bus = &"SFX"
+
+[node name="RightFlame" type="AnimatedSprite2D" parent="PlayerSprite" unique_id=552309148]
+visible = false
+position = Vector2(387.50003, 237.5)
+rotation = 0.55850536
+scale = Vector2(3.625, 3.625)
+sprite_frames = SubResource("SpriteFrames_2jf8y")
+frame_progress = 0.7922886
+speed_scale = 2.0
+
+[node name="LeftFlame" type="AnimatedSprite2D" parent="PlayerSprite" unique_id=878658969]
+visible = false
+position = Vector2(-400.00006, 237.50006)
+rotation = 2.5830872
+scale = Vector2(3.625, 3.625)
+sprite_frames = SubResource("SpriteFrames_2jf8y")
+frame_progress = 0.8770414
+speed_scale = 2.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=612631914]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_2jf8y")

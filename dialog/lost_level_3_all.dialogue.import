@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bjbd6eamn5rxn"
+path="res://.godot/imported/lost_level_3_all.dialogue-f2440c6abe9811df796108b8793a18b3.tres"
+
+[deps]
+
+source_file="res://dialog/lost_level_3_all.dialogue"
+dest_files=["res://.godot/imported/lost_level_3_all.dialogue-f2440c6abe9811df796108b8793a18b3.tres"]
+
+[params]
+
+defaults=true

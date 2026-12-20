@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://csjvdq75osf3s"]
+
+[ext_resource type="Script" uid="uid://toxxtr8mhg0i" path="res://actors/monster/monster.gd" id="1_r3vf1"]
+[ext_resource type="Shader" uid="uid://bp3nik5uyrmsy" path="res://shaders/flash.gdshader" id="2_bt5dc"]
+[ext_resource type="Texture2D" uid="uid://dlf0cbx5mbu6m" path="res://actors/monster/Untitled_Artwork 8.png" id="3_1qlak"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r3vf1"]
+resource_local_to_scene = true
+shader = ExtResource("2_bt5dc")
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/flash_modifier = 0.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2jf8y"]
+size = Vector2(144, 192)
+
+[node name="Monster" type="Area2D" unique_id=1017698094]
+script = ExtResource("1_r3vf1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=11759232]
+material = SubResource("ShaderMaterial_r3vf1")
+position = Vector2(-6.9999995, -80.999985)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("3_1qlak")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1762976255]
+position = Vector2(0, -64)
+shape = SubResource("RectangleShape2D_2jf8y")
+
+[node name="HitTimer" type="Timer" parent="." unique_id=417005433]
+wait_time = 0.3
+one_shot = true

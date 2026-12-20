@@ -1,0 +1,8 @@
+~ start
+Central: No threat signatures remaining anywhere in the sector.
+Central: Every world is holding steady.
+Central: Outstanding work, Striker.
+Central: Powering down the orbital array. We're bringing you home.
+
+do SceneTransition.change_scene("res://interface/credits/credits.tscn")
+=> END

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://e831wock1gvx"
+path="res://.godot/imported/win_level.dialogue-29baffa43396162ae48446c766a37ef4.tres"
+
+[deps]
+
+source_file="res://dialog/win_level.dialogue"
+dest_files=["res://.godot/imported/win_level.dialogue-29baffa43396162ae48446c766a37ef4.tres"]
+
+[params]
+
+defaults=true

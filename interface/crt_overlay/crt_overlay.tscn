@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://b7m7x1vo4bnyl"]
+
+[ext_resource type="Shader" uid="uid://bwrbk32ps7vm" path="res://shaders/crt_overlay.gdshader" id="1_0j4jc"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mw83q"]
+shader = ExtResource("1_0j4jc")
+shader_parameter/curvature = 10.0
+shader_parameter/scanline_opacity = 0.1
+shader_parameter/scanline_density = 360.0
+shader_parameter/chromatic_aberration = 0.5
+shader_parameter/vignette_strength = 0.1
+shader_parameter/brightness = 1.1
+
+[node name="CrtOverlay" type="CanvasLayer" unique_id=1423732959]
+layer = 100
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1693088013]
+material = SubResource("ShaderMaterial_mw83q")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

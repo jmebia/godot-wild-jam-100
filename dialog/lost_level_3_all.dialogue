@@ -1,0 +1,7 @@
+~ start
+Central: Structural failure confirmed. There's nothing left down there.
+Central: That was the last of them, Striker.
+Central: Powering down the laser array. We failed.
+do SceneTransition.change_scene("res://interface/credits/credits.tscn")
+
+=> END

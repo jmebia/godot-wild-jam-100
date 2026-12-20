@@ -1,0 +1,7 @@
+~ start
+Central: Structural failure confirmed. We've lost the planet.
+Central: Plotting a jump to the next system. 
+Central: We can't afford to lose the last one.
+do SceneTransition.change_scene("res://levels/world3/world.tscn")
+
+=> END

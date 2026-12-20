@@ -1,0 +1,104 @@
+[gd_scene format=3 uid="uid://cp73a72uwasp5"]
+
+[ext_resource type="Script" uid="uid://kgl08dfabbj4" path="res://levels/start/world.gd" id="1_hk2q7"]
+[ext_resource type="PackedScene" uid="uid://cdqo11cbqnffa" path="res://interface/start_pause_menu/pause_menu.tscn" id="2_ah3tb"]
+[ext_resource type="PackedScene" uid="uid://mm1wk1pggub1" path="res://actors/player/player.tscn" id="2_n2oka"]
+[ext_resource type="Texture2D" uid="uid://0f6th1oyojcp" path="res://levels/start/blueplanet2.png" id="4_n2oka"]
+[ext_resource type="Script" uid="uid://cm1n8g0g2i15p" path="res://levels/start/planet_sprite.gd" id="4_rfflb"]
+[ext_resource type="PackedScene" uid="uid://csjvdq75osf3s" path="res://actors/monster/monster.tscn" id="5_8lacm"]
+[ext_resource type="PackedScene" uid="uid://b4rknisy11itn" path="res://interface/input_prompt/input_prompt.tscn" id="7_n2oka"]
+[ext_resource type="PackedScene" uid="uid://cvaepxklsca5b" path="res://actors/start/start.tscn" id="7_oqtyt"]
+[ext_resource type="Texture2D" uid="uid://8wsd5e1a76ab" path="res://levels/world/Nebula Blue.png" id="8_oqtyt"]
+[ext_resource type="FontFile" uid="uid://ddnkaw8tegnyd" path="res://fonts/LuckiestGuy-Regular.ttf" id="8_xx0wk"]
+[ext_resource type="PackedScene" uid="uid://b7m7x1vo4bnyl" path="res://interface/crt_overlay/crt_overlay.tscn" id="9_rfflb"]
+[ext_resource type="AudioStream" uid="uid://vvs71xq86nkw" path="res://music/menu.wav" id="10_8lacm"]
+[ext_resource type="Texture2D" uid="uid://de1w6rc8dx0ve" path="res://levels/start/GWJ-Half-Logo-Orange.svg" id="12_801pa"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_2jf8y"]
+font = ExtResource("8_xx0wk")
+font_size = 150
+
+[sub_resource type="LabelSettings" id="LabelSettings_801pa"]
+line_spacing = 0.0
+font_size = 42
+
+[sub_resource type="LabelSettings" id="LabelSettings_ah3tb"]
+font = ExtResource("8_xx0wk")
+font_size = 52
+
+[node name="World" type="Node2D" unique_id=207043724]
+script = ExtResource("1_hk2q7")
+
+[node name="PauseMenu" parent="." unique_id=685021755 instance=ExtResource("2_ah3tb")]
+visible = false
+
+[node name="InputPrompt" parent="." unique_id=1982139713 instance=ExtResource("7_n2oka")]
+
+[node name="NebulaBlue" type="Sprite2D" parent="." unique_id=784151653]
+modulate = Color(1, 1, 1, 0.40392157)
+position = Vector2(627, 471)
+scale = Vector2(0.35, 0.344)
+texture = ExtResource("8_oqtyt")
+
+[node name="Player" parent="." unique_id=410649575 instance=ExtResource("2_n2oka")]
+position = Vector2(597, 76)
+
+[node name="PlanetSprite" type="Sprite2D" parent="." unique_id=2083963204]
+position = Vector2(589, 612)
+scale = Vector2(0.35, 0.344)
+texture = ExtResource("4_n2oka")
+script = ExtResource("4_rfflb")
+entity_scene = ExtResource("5_8lacm")
+earth_radius = 1035.0
+
+[node name="Title" type="Label" parent="PlanetSprite" unique_id=1202325236]
+offset_left = -574.2857
+offset_top = -1188.9534
+offset_right = 565.7143
+offset_bottom = -883.95337
+text = "Orbital Striker
+"
+label_settings = SubResource("LabelSettings_2jf8y")
+
+[node name="Subtitle" type="Label" parent="PlanetSprite" unique_id=1780814103]
+offset_left = 617.91516
+offset_top = 1246.2983
+offset_right = 1785.7179
+offset_bottom = 1496.0415
+rotation = 3.1285965
+text = "A \"Godot Wild Jam #100\" Entry
+by
+"
+label_settings = SubResource("LabelSettings_801pa")
+horizontal_alignment = 1
+
+[node name="Subtitle2" type="Label" parent="PlanetSprite" unique_id=722188369]
+offset_left = 616.1086
+offset_top = 1107.2944
+offset_right = 1783.9114
+offset_bottom = 1277.7014
+rotation = 3.1285965
+text = "Maiusebi
+"
+label_settings = SubResource("LabelSettings_ah3tb")
+horizontal_alignment = 1
+
+[node name="Start" parent="PlanetSprite" unique_id=1017698094 instance=ExtResource("7_oqtyt")]
+position = Vector2(1062.8573, 29.069817)
+rotation = 1.5883338
+scale = Vector2(2.857143, 2.9069767)
+
+[node name="Start2" parent="PlanetSprite" unique_id=223752325 instance=ExtResource("7_oqtyt")]
+position = Vector2(-1068.5714, 40.697723)
+rotation = -1.5530021
+scale = Vector2(2.857143, 2.9069767)
+
+[node name="CrtOverlay" parent="." unique_id=1423732959 instance=ExtResource("9_rfflb")]
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1414325315]
+stream = ExtResource("10_8lacm")
+bus = &"Music"
+
+[node name="GwjHalfLogoOrange" type="Sprite2D" parent="." unique_id=1271698334]
+position = Vector2(1080, 67)
+texture = ExtResource("12_801pa")
